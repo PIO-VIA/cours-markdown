@@ -1,8 +1,26 @@
-# Leçon 6: Fonctionnalités Avancées
+# Leçon 6: Fonctionnalités Avancées et "Flavors" de Markdown
 
-Dans cette dernière leçon, nous allons explorer des fonctionnalités moins courantes mais très utiles de Markdown, ainsi que des extensions populaires qui enrichissent ses capacités.
+Dans cette dernière leçon, nous allons au-delà de la syntaxe de base pour explorer des fonctionnalités avancées, des extensions populaires et la notion de "saveurs" (Flavors) de Markdown.
 
-## 1. Échapper des Caractères
+## 1. Les "Flavors" de Markdown (Saveurs)
+
+Markdown n'est pas un standard unique et rigide. Au fil du temps, différentes plateformes ont ajouté leurs propres fonctionnalités. C'est ce qu'on appelle les **"Flavors"** (saveurs) de Markdown.
+
+- **Markdown Original :** La syntaxe de base créée par John Gruber. Très limitée.
+- **CommonMark :** Une initiative pour standardiser la syntaxe de base et la rendre plus cohérente. C'est aujourd'hui la référence pour de nombreux outils.
+- **GitHub Flavored Markdown (GFM) :** L'une des saveurs les plus populaires. Elle est utilisée par GitHub et ajoute de nombreuses fonctionnalités, dont :
+    - Les tableaux
+    - Le texte barré (`~~texte~~`)
+    - Les listes de tâches (`- [x]`)
+    - La coloration syntaxique
+    - La conversion automatique des liens
+- **Autres saveurs :** GitLab, MultiMarkdown, et d'autres ont également leurs propres extensions.
+
+Il est important de savoir quelle saveur de Markdown votre outil utilise pour connaître les fonctionnalités disponibles. Ce cours est principalement basé sur **GitHub Flavored Markdown (GFM)**.
+
+---
+
+## 2. Échapper des Caractères
 
 Que faire si vous voulez afficher un caractère spécial de Markdown sans qu'il soit interprété ? Par exemple, afficher littéralement `*texte*` au lieu de *texte*.
 
@@ -22,64 +40,67 @@ Et un \# pour ne pas créer de titre.
 
 ---
 
-## 2. Les Émojis
+## 3. Liens et URLs Automatiques
 
-Sur de nombreuses plateformes (comme GitHub, GitLab, ou Slack), vous pouvez insérer des émojis en utilisant leur code court entre deux-points (`:`).
+La plupart des parseurs modernes (comme celui de GitHub) convertissent automatiquement les URLs en liens cliquables.
 
 ```markdown
-Markdown, c'est :rocket: ! J'adore :heart:.
-
-Quelques autres exemples : :smile:, :tada:, :warning:.
+Visitez https://www.github.com pour en savoir plus.
 ```
 
 **Rendu :**
 
-Markdown, c'est :rocket: ! J'adore :heart:.
-
-Quelques autres exemples : :smile:, :tada:, :warning:.
-
-Pour trouver la liste des codes d'émojis, vous pouvez consulter des sites comme la [Emoji Cheat Sheet](https://www.webfx.com/tools/emoji-cheat-sheet/).
+Visitez https://www.github.com pour en savoir plus.
 
 ---
 
-## 3. Les Notes de Bas de Page
+## 4. Les Notes de Bas de Page
 
-Les notes de bas de page sont une extension de Markdown qui permet d'ajouter des annotations ou des références sans encombrer le texte principal.
+Les notes de bas de page sont une extension qui permet d'ajouter des annotations sans encombrer le texte.
 
-La syntaxe est similaire à celle des liens de référence :
-
+La syntaxe est la suivante :
 1.  Dans le texte, ajoutez `[^identifiant]`.
-2.  N'importe où ailleurs dans le document, définissez la note : `[^identifiant]: Texte de la note.`
+2.  N'importe où ailleurs, définissez la note : `[^identifiant]: Texte de la note.`
 
 ```markdown
 Ceci est un texte avec une note de bas de page.[^1]
 
-Et en voici une autre.[^note-importante]
-
-[^1]: Voici la première note.
-[^note-importante]: Les notes sont numérotées automatiquement, quel que soit l'identifiant.
+[^1]: Voici la définition de la note.
 ```
 
 **Rendu :**
 
 Ceci est un texte avec une note de bas de page.[^1]
 
-Et en voici une autre.[^note-importante]
-
-[^1]: Voici la première note.
-[^note-importante]: Les notes sont numérotées automatiquement, quel que soit l'identifiant.
+[^1]: Voici la définition de la note.
 
 ---
 
-## 4. HTML Brut
+## 5. Les Listes de Définitions
 
-L'un des plus grands atouts de Markdown est qu'il est un sur-ensemble de HTML. Cela signifie que vous pouvez écrire du code HTML directement dans un fichier Markdown, et il sera généralement interprété correctement.
+Une autre extension utile pour créer des glossaires ou des listes de définitions.
 
-C'est utile pour des fonctionnalités non prises en charge nativement, comme :
+```markdown
+Terme 1
+: Définition du terme 1.
 
-- Changer la couleur du texte.
-- Redimensionner des images.
-- Intégrer des contenus complexes (vidéos, cartes).
+Terme 2
+: Définition du terme 2, qui peut être plus longue.
+```
+
+**Rendu :**
+
+Terme 1
+: Définition du terme 1.
+
+Terme 2
+: Définition du terme 2, qui peut être plus longue.
+
+---
+
+## 6. HTML Brut
+
+Vous pouvez écrire du code HTML directement dans un fichier Markdown. C'est utile pour des fonctionnalités non prises en charge nativement.
 
 ```markdown
 Voici du texte <span style="color:red">en rouge</span>.
@@ -101,11 +122,10 @@ Voici du texte <span style="color:red">en rouge</span>.
 
 ---
 
-## 5. Les Diagrammes (Spécifique à certaines plateformes)
+## 7. Les Diagrammes (Spécifique à certaines plateformes)
 
-Des plateformes comme GitHub et GitLab ont étendu Markdown pour permettre la création de diagrammes directement dans le code, en utilisant des outils comme **Mermaid**.
+Des plateformes comme GitHub et GitLab permettent de créer des diagrammes avec **Mermaid**.
 
-Pour créer un diagramme, utilisez un bloc de code avec le langage `mermaid`.
 ````markdown
 ```mermaid
 graph TD;
@@ -117,17 +137,7 @@ graph TD;
 ```
 ````
 
-**Rendu (sur une plateforme compatible) :**
-
-```mermaid
-graph TD;
-    A[Début] --> B{Condition ?};
-    B -->|Oui| C[Action 1];
-    B -->|Non| D[Action 2];
-    C --> E[Fin];
-    D --> E[Fin];
-```
-
 ---
 
-Félicitations ! Vous avez terminé les leçons de ce cours sur Markdown. La meilleure façon de maîtriser ces concepts est de pratiquer. N'hésitez pas à créer vos propres documents et à expérimenter avec toutes ces fonctionnalités.
+
+Félicitations ! Vous avez terminé ce cours sur Markdown. La meilleure façon de maîtriser ces concepts est de **pratiquer**. N'hésitez pas à créer vos propres documents et à expérimenter avec toutes ces fonctionnalités.
