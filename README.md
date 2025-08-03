@@ -29,6 +29,7 @@ Le cours est divisé en plusieurs modules progressifs. Chaque leçon est accompa
 ### Pratique
 
 - **[Exercices Pratiques](exercices.md)** - Mettez en pratique vos connaissances avec des défis concrets.
+- **[Corrigés des Exercices](exercices-corriges.md)** - Vérifiez votre travail avec les solutions.
 
 ## 🚀 Comment Commencer
 
